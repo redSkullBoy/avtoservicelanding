@@ -22,14 +22,14 @@
     </nav>
     <div class="nav-actions">
       <a class="phone" href="tel:+79003214567">+7 (900) 321-45-67</a>
-      <button class="btn btn-red open-form">Записаться</button>
-      <button class="burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+      <button type="button" class="btn btn-red open-form">Записаться</button>
+      <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
   </div>
-  <div class="mobile-menu">
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Мобильное меню">
     <a href="#services">Услуги</a><a href="#about">О нас</a><a href="#faq">FAQ</a><a href="#contacts">Контакты</a>
     <a href="tel:+79003214567">+7 (900) 321-45-67</a>
-  </div>
+  </nav>
 </header>
 
 <main>
@@ -41,7 +41,7 @@
       <h1>Ремонт иномарок <em>без сюрпризов</em> в счёте</h1>
       <p class="hero-text">Диагностируем на оборудовании дилерского уровня, меняем детали только после вашего «да» и даём гарантию 6 месяцев на работы. Каждый визит — в вашей истории обслуживания.</p>
       <div class="hero-buttons">
-        <button class="btn btn-red btn-lg open-form" data-service="Диагностика">Записаться на диагностику <span>↗</span></button>
+        <button type="button" class="btn btn-red btn-lg open-form" data-service="Консультация / диагностика">Записаться на диагностику <span>↗</span></button>
         <a class="btn btn-ghost btn-lg" href="tel:+79003214567">Позвонить</a>
       </div>
       <div class="hero-note"><i>✓</i> Стоимость дополнительных работ согласуем до начала ремонта</div>
@@ -87,7 +87,7 @@
         <div><b>3D</b><span>стенд сход-развала</span></div>
         <div><b>6 мес.</b><span>гарантия на работы</span></div>
       </div>
-      <button class="btn btn-red open-form" data-service="Ремонт ходовой части">Записаться на диагностику <span>↗</span></button>
+      <button type="button" class="btn btn-red open-form" data-service="Ремонт ходовой части">Записаться на диагностику <span>↗</span></button>
     </div>
     <div class="feature-visual">
       <div class="visual-label">SUSPENSION<br>DIAGNOSTIC</div>
@@ -109,7 +109,7 @@
       <p>Добро пожаловать в наш автосервис! Предлагаем профессиональное техническое обслуживание и ремонт автомобилей Mercedes-Benz, группы VAG (Volkswagen, Audi, Porsche, Skoda), Subaru, а также китайских автомобилей.</p>
       <p>Используем оборудование, аналогичное дилерскому, и выполняем ремонт разной сложности. Также обслуживаем европейские, японские и корейские автомобили.</p>
       <div class="brands"><span>Mercedes-Benz</span><span>Volkswagen</span><span>Audi</span><span>Porsche</span><span>Skoda</span><span>Subaru</span><span>+ китайские авто</span></div>
-      <button class="btn btn-dark open-form">Задать вопрос <span>↗</span></button>
+      <button type="button" class="btn btn-dark open-form">Задать вопрос <span>↗</span></button>
     </div>
   </div>
 </section>
@@ -146,7 +146,7 @@
 <section class="cta">
   <div class="container cta-inner">
     <div><span class="kicker">ОСТАЛИСЬ ВОПРОСЫ?</span><h2>Мы <em>поможем</em></h2><p>Оставьте заявку — специалисты свяжутся с вами, ответят на вопросы и помогут подобрать удобное время.</p></div>
-    <button class="btn btn-red btn-lg open-form">Оставить заявку <span>↗</span></button>
+    <button type="button" class="btn btn-red btn-lg open-form">Оставить заявку <span>↗</span></button>
   </div>
 </section>
 
@@ -157,7 +157,7 @@
       <div class="contact-item"><small>АДРЕС</small><strong>Н. Новгород, ул. Автомобильная, 17</strong></div>
       <div class="contact-item"><small>ГРАФИК РАБОТЫ</small><strong>пн–пт: 8:00–18:00<br>сб: 9:00–15:00<br>вс: выходной</strong></div>
       <div class="contact-item"><small>СВЯЗЬ</small><a href="tel:+79003214567">+7 (900) 321-45-67</a><a href="mailto:info@autoservice-demo.ru">info@autoservice-demo.ru</a></div>
-      <button class="btn btn-red open-form">Записаться <span>↗</span></button>
+      <button type="button" class="btn btn-red open-form">Записаться <span>↗</span></button>
     </div>
     <div class="map-card">
       <div class="map-grid"></div><div class="map-pin">●</div>
@@ -179,31 +179,31 @@
       </div>
       <div class="footer-col">
         <span class="footer-copy">© 2026 Автосервис</span>
-        <a href="#">Политика конфиденциальности</a>
+        <a class="policy-link" href="privacy.html">Политика конфиденциальности</a>
       </div>
       <a class="credit" href="https://vk.ru/domitoritexnik" target="_blank" rel="noopener noreferrer">Сайт сделал Дмитрий Техник ↗</a>
     </div>
   </div>
 </footer>
 
-<div class="modal" id="serviceModal" aria-hidden="true">
-  <div class="modal-backdrop"></div><div class="modal-box service-modal"><button class="modal-close">×</button><div id="serviceModalContent"></div></div>
+<div class="modal" id="serviceModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-backdrop"></div><div class="modal-box service-modal"><button type="button" class="modal-close" aria-label="Закрыть">×</button><div id="serviceModalContent"></div></div>
 </div>
 
-<div class="modal" id="formModal" aria-hidden="true">
+<div class="modal" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formModalTitle" aria-hidden="true">
   <div class="modal-backdrop"></div>
-  <div class="modal-box form-modal"><button class="modal-close">×</button>
-    <span class="kicker">ЗАПИСЬ В АВТОСЕРВИС</span><h2>Запишитесь на <em>обслуживание</em></h2>
+  <div class="modal-box form-modal"><button type="button" class="modal-close" aria-label="Закрыть">×</button>
+    <span class="kicker">ЗАПИСЬ В АВТОСЕРВИС</span><h2 id="formModalTitle">Запишитесь на <em>обслуживание</em></h2>
     <p>Оставьте контакты — специалист свяжется с вами и поможет выбрать удобное время.</p>
     <form id="leadForm">
-      <label>Имя<input name="name" required placeholder="Ваше имя"></label>
-      <label>Телефон<input name="phone" required type="tel" placeholder="+7 (___) ___-__-__"></label>
-      <label>Услуга<select name="service" id="serviceSelect"><option>Консультация / диагностика</option></select></label>
+      <label>Имя<input name="name" required autocomplete="name" placeholder="Ваше имя"></label>
+      <label>Телефон<input name="phone" required type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
+      <label>Услуга<select name="service" id="serviceSelect"><option value="Консультация / диагностика">Консультация / диагностика</option></select></label>
       <label>Марка и модель<input name="car" placeholder="Например, Audi Q5"></label>
       <label>Комментарий<textarea name="comment" rows="3" placeholder="Что случилось с автомобилем?"></textarea></label>
-      <label class="check"><input type="checkbox" required> <span>Согласен на обработку персональных данных</span></label>
+      <label class="check"><input type="checkbox" required> <span>Согласен на обработку персональных данных в соответствии с <a class="inline-link" href="privacy.html">Политикой конфиденциальности</a></span></label>
       <button class="btn btn-red btn-lg" type="submit">Отправить заявку <span>↗</span></button>
-      <div class="form-success" id="formSuccess">Спасибо! Заявка принята. Мы свяжемся с вами.</div>
+      <div class="form-success" id="formSuccess" role="status" aria-live="polite">Спасибо! Заявка принята. Мы свяжемся с вами.</div>
     </form>
   </div>
 </div>

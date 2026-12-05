@@ -13,39 +13,123 @@ const services=[
 ];
 
 const grid=document.querySelector('#servicesGrid');
-grid.innerHTML=services.map((s,i)=>`<article class="service-card"><div class="service-icon">${s.icon}</div><h3>${s.title}</h3><p>${s.desc}</p><button class="service-more" data-index="${i}">Подробнее ↗</button></article>`).join('');
+if(grid){
+  grid.innerHTML=services.map((s,i)=>`<article class="service-card" data-index="${i}"><div class="service-icon">${s.icon}</div><h3>${s.title}</h3><p>${s.desc}</p><button type="button" class="service-more" data-index="${i}">Подробнее ↗</button></article>`).join('');
+}
 
 const serviceModal=document.querySelector('#serviceModal');
 const serviceContent=document.querySelector('#serviceModalContent');
-document.querySelectorAll('.service-more,.service-card').forEach(el=>{
-  el.addEventListener('click',e=>{
-    const i=Number((e.target.closest('.service-card')?.querySelector('.service-more')||e.target).dataset.index);
-    if(Number.isNaN(i)) return;
+const formModal=document.querySelector('#formModal');
+const form=document.querySelector('#leadForm');
+const select=document.querySelector('#serviceSelect');
+const formSuccess=document.querySelector('#formSuccess');
+const submitBtn=form?form.querySelector('button[type="submit"]'):null;
+let submitTimer=null;
+
+if(select){
+  select.innerHTML=`<option value="Консультация / диагностика">Консультация / диагностика</option>`+services.map(s=>`<option value="${s.title}">${s.title}</option>`).join('');
+}
+
+function syncBodyLock(){
+  const hasOpen=Boolean(document.querySelector('.modal.open'));
+  document.body.style.overflow=hasOpen?'hidden':'';
+}
+function openModal(m){
+  if(!m) return;
+  m.classList.add('open');
+  m.setAttribute('aria-hidden','false');
+  syncBodyLock();
+}
+function closeModal(m){
+  if(!m||!m.classList.contains('open')) return;
+  m.classList.remove('open');
+  m.setAttribute('aria-hidden','true');
+  if(m===formModal&&submitTimer){
+    clearTimeout(submitTimer);
+    submitTimer=null;
+    if(form) form.reset();
+    if(formSuccess) formSuccess.classList.remove('show');
+    if(submitBtn) submitBtn.disabled=false;
+  }
+  syncBodyLock();
+}
+function openForm(service){
+  if(!formModal) return;
+  if(submitTimer){
+    clearTimeout(submitTimer);
+    submitTimer=null;
+  }
+  if(formSuccess) formSuccess.classList.remove('show');
+  if(submitBtn) submitBtn.disabled=false;
+  if(select){
+    if(service&&Array.from(select.options).some(o=>o.value===service)){
+      select.value=service;
+    }else{
+      select.selectedIndex=0;
+    }
+  }
+  openModal(formModal);
+}
+
+if(grid&&serviceModal&&serviceContent){
+  grid.addEventListener('click',e=>{
+    const card=e.target.closest('.service-card');
+    if(!card) return;
+    const i=Number(card.dataset.index);
+    if(Number.isNaN(i)||!services[i]) return;
     const s=services[i];
-    serviceContent.innerHTML=`<span class="kicker">УСЛУГА ${s.icon}</span><h2>${s.title}</h2><p>${s.full}</p><div class="modal-list">${s.items.map(x=>`<div>✓ ${x}</div>`).join('')}</div><button class="btn btn-red open-form" data-service="${s.title}">Записаться на услугу ↗</button>`;
+    serviceContent.innerHTML=`<span class="kicker">УСЛУГА ${s.icon}</span><h2>${s.title}</h2><p>${s.full}</p><div class="modal-list">${s.items.map(x=>`<div>✓ ${x}</div>`).join('')}</div><button type="button" class="btn btn-red open-form" data-service="${s.title}">Записаться на услугу ↗</button>`;
     openModal(serviceModal);
-    serviceContent.querySelector('.open-form').addEventListener('click',()=>{closeModal(serviceModal);openForm(serviceContent.querySelector('.open-form').dataset.service)});
+    serviceContent.querySelector('.open-form').addEventListener('click',()=>{
+      closeModal(serviceModal);
+      openForm(s.title);
+    });
   });
-});
+}
 
-const formModal=document.querySelector('#formModal'), form=document.querySelector('#leadForm'), select=document.querySelector('#serviceSelect');
-function openModal(m){m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-function closeModal(m){m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow=''}
-function openForm(service){ if(service){select.innerHTML=`<option>${service}</option>`+services.filter(s=>s.title!==service).map(s=>`<option>${s.title}</option>`).join('')} openModal(formModal)}
 document.querySelectorAll('.open-form').forEach(b=>b.addEventListener('click',()=>openForm(b.dataset.service)));
-document.querySelectorAll('.modal-close,.modal-backdrop').forEach(x=>x.addEventListener('click',()=>{closeModal(serviceModal);closeModal(formModal)}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal(serviceModal);closeModal(formModal)}});
+document.querySelectorAll('.modal-close,.modal-backdrop').forEach(x=>x.addEventListener('click',()=>{
+  closeModal(x.closest('.modal'));
+}));
 
-form.addEventListener('submit',e=>{
-  e.preventDefault();
-  document.querySelector('#formSuccess').classList.add('show');
-  setTimeout(()=>{form.reset();document.querySelector('#formSuccess').classList.remove('show');closeModal(formModal)},2200);
+const burger=document.querySelector('.burger');
+const mobileMenu=document.querySelector('.mobile-menu');
+function setMenuOpen(isOpen){
+  if(!mobileMenu||!burger) return;
+  mobileMenu.classList.toggle('open',isOpen);
+  burger.setAttribute('aria-expanded',String(isOpen));
+}
+if(burger&&mobileMenu){
+  burger.addEventListener('click',()=>setMenuOpen(!mobileMenu.classList.contains('open')));
+  document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return;
+  if(formModal&&formModal.classList.contains('open')) return closeModal(formModal);
+  if(serviceModal&&serviceModal.classList.contains('open')) return closeModal(serviceModal);
+  if(mobileMenu&&mobileMenu.classList.contains('open')) setMenuOpen(false);
 });
 
-document.querySelector('.burger').addEventListener('click',()=>document.querySelector('.mobile-menu').classList.toggle('open'));
-document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.mobile-menu').classList.remove('open')));
+if(form){
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(submitTimer) return;
+    if(submitBtn) submitBtn.disabled=true;
+    if(formSuccess) formSuccess.classList.add('show');
+    submitTimer=setTimeout(()=>{
+      submitTimer=null;
+      form.reset();
+      if(formSuccess) formSuccess.classList.remove('show');
+      if(submitBtn) submitBtn.disabled=false;
+      closeModal(formModal);
+    },2200);
+  });
+}
 
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
-  const target=document.querySelector(a.getAttribute('href'));
+  const href=a.getAttribute('href');
+  if(!href||href==='#') return;
+  const target=document.querySelector(href);
   if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'})}
 }));
