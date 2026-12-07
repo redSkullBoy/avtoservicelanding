@@ -83,6 +83,14 @@ button { font: inherit; cursor: pointer; }
 
 .rail-logo { display: inline-flex; align-items: center; gap: 8px; }
 
+.rail-word {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1;
+  color: var(--ink);
+}
+
 .rail-mark {
   width: 22px;
   height: 22px;
@@ -219,7 +227,73 @@ main {
 
 section[id] { scroll-margin-top: 24px; }
 
-.intro { max-width: 760px; }
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  gap: 24px 44px;
+  align-items: start;
+}
+
+.intro-copy { max-width: 760px; }
+
+.hero-shot {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.hero-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+  filter: grayscale(1);
+  transition: filter .3s ease;
+}
+
+.hero-shot:hover img,
+.hero-shot:focus-within img { filter: grayscale(0); }
+
+.hero-shot figcaption,
+.shot-strip figcaption {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.shot-strip {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.shot-strip figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shot-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+  filter: grayscale(1);
+  transition: filter .3s ease;
+}
+
+.shot-strip figure:hover img { filter: grayscale(0); }
 
 .intro h1 {
   margin: 0 0 18px;
@@ -338,7 +412,7 @@ section[id] { scroll-margin-top: 24px; }
 /* ---------- Плитки услуг ---------- */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
   margin: 28px 0 40px;
 }
@@ -367,6 +441,33 @@ section[id] { scroll-margin-top: 24px; }
 }
 
 .tile-art svg { position: relative; width: 92px; height: 92px; stroke: #E8E8E8; }
+
+/* карточка с фотографией вместо иконки */
+.tile-art--photo { padding: 0; background: #0C0C0C; aspect-ratio: 4 / 3; }
+
+.tile-art--photo::before { content: none; }
+
+.tile-art--photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .58), rgba(0, 0, 0, 0) 44%, rgba(0, 0, 0, .22));
+  pointer-events: none;
+}
+
+.tile-art--photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: filter .3s ease;
+}
+
+.tile-art--photo:hover img { filter: grayscale(0); }
+
+.tile-art--photo .tile-cap { z-index: 1; color: #EDEDED; }
 
 .tile-cap {
   position: absolute;
@@ -616,6 +717,10 @@ section[id] { scroll-margin-top: 24px; }
 
 .footer a:hover { color: var(--ink); }
 
+.footer-row .credit { margin-left: auto; color: var(--muted); text-decoration: none; }
+
+.footer-row .credit:hover { color: var(--ink); }
+
 /* ---------- Модальные окна ---------- */
 .modal {
   position: fixed;
@@ -840,6 +945,14 @@ section[id] { scroll-margin-top: 24px; }
 
   main { max-width: none; padding: 32px 20px 0; }
 
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+
+  .hero-shot { order: -1; min-width: 0; }
+
+  .intro-copy { min-width: 0; }
+
+  .shot-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
   section[id] { scroll-margin-top: 72px; }
 
   .sec { margin-top: 64px; padding-top: 26px; }
@@ -941,7 +1054,10 @@ section[id] { scroll-margin-top: 24px; }
 .policy ul { margin: 0 0 14px; padding-left: 20px; }
 
 .policy a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
 .policy a:hover { color: var(--accent); }
+
+.policy .rail-logo { text-decoration: none; }
 
 .policy-back { margin-top: 36px; }
 
