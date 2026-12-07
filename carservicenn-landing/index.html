@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="CarServiceNN — автосервис в Нижнем Новгороде на ул. Чачиной, 36. Диагностика, развал-схождение 3D, подвеска, двигатель, тормоза, кондиционер. Рейтинг 5,0 на Яндекс.Картах.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>CarServiceNN — автосервис в Нижнем Новгороде</title>
+</head>
+<body>
+
+<a class="skip" href="#content">К содержимому</a>
+
+<div class="shell" id="top">
+
+  <!-- ЛЕВАЯ РЕЛЬСА -->
+  <aside class="rail">
+    <a class="rail-logo" href="#top" aria-label="CarServiceNN — наверх">
+      <span class="rail-mark" aria-hidden="true"></span>
+    </a>
+
+    <nav class="rail-nav" aria-label="Разделы страницы">
+      <a href="#services"><span class="num">[1]</span> Услуги</a>
+      <a href="#about"><span class="num">[2]</span> О нас</a>
+      <a href="#process"><span class="num">[3]</span> Как работаем</a>
+      <a href="#reviews"><span class="num">[4]</span> Отзывы</a>
+      <a href="#faq"><span class="num">[5]</span> Вопросы</a>
+      <a href="#contacts"><span class="num">[6]</span> Контакты</a>
+    </nav>
+
+    <div class="rail-foot">
+      <div class="rail-meta">
+        <span>Н. Новгород, ул. Чачиной, 36</span>
+        <span>пн–пт 9:00–19:00 · сб 9:00–16:00</span>
+      </div>
+      <a class="rail-phone" href="tel:+78312833868">+7 (831) 283-38-68</a>
+      <button type="button" class="btn btn-dark open-form">Записаться</button>
+    </div>
+  </aside>
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ НА ТЕЛЕФОНЕ -->
+  <header class="topbar">
+    <a class="rail-logo" href="#top" aria-label="CarServiceNN — наверх">
+      <span class="rail-mark" aria-hidden="true"></span>
+      <span class="topbar-name">CARSERVICENN</span>
+    </a>
+    <button type="button" class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="drawer" id="drawer" aria-label="Меню">
+    <a href="#services"><span class="num">[1]</span> Услуги</a>
+    <a href="#about"><span class="num">[2]</span> О нас</a>
+    <a href="#process"><span class="num">[3]</span> Как работаем</a>
+    <a href="#reviews"><span class="num">[4]</span> Отзывы</a>
+    <a href="#faq"><span class="num">[5]</span> Вопросы</a>
+    <a href="#contacts"><span class="num">[6]</span> Контакты</a>
+    <a class="drawer-phone" href="tel:+78312833868">+7 (831) 283-38-68</a>
+  </nav>
+
+  <main id="content">
+
+    <!-- ВСТУПЛЕНИЕ -->
+    <section class="intro">
+      <h1>Ремонт иномарок без сюрпризов в счёте</h1>
+      <p class="lead">Диагностируем на оборудовании Autel, показываем причину неисправности и согласуем каждую работу до начала ремонта. Гарантия на выполненные работы.</p>
+      <p class="meta">Н. НОВГОРОД · УЛ. ЧАЧИНОЙ, 36 · 5,0 НА ЯНДЕКС.КАРТАХ · 95 ОТЗЫВОВ</p>
+
+      <div class="actions">
+        <div class="split">
+          <button type="button" class="btn btn-dark open-form">Записаться на диагностику</button>
+          <a class="btn-arrow" href="tel:+78312833868" aria-label="Позвонить в автосервис">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M3.2 2.6h2.1l1 2.5-1.4 1a8 8 0 0 0 3.9 3.9l1-1.4 2.5 1v2.1c0 .6-.5 1-1 1A11.2 11.2 0 0 1 2.2 3.6c0-.6.4-1 1-1z"/>
+            </svg>
+          </a>
+        </div>
+        <a class="btn-ghost" href="https://yandex.ru/maps/org/carservicenn/1182878380/" target="_blank" rel="noopener noreferrer">Смотреть на Яндекс.Картах</a>
+      </div>
+    </section>
+
+    <!-- ЦИФРЫ -->
+    <section class="stats" aria-label="Ключевые цифры">
+      <div><b>5,0</b><span>рейтинг</span></div>
+      <div><b>95</b><span>отзывов</span></div>
+      <div><b>3</b><span>подъёмника</span></div>
+      <div><b>3D</b><span>стенд развала</span></div>
+    </section>
+
+    <!-- УСЛУГИ -->
+    <section class="sec" id="services">
+      <h2 class="sec-title">Услуги</h2>
+      <p class="sec-lead">Четыре направления, с которых чаще всего начинают. Запишитесь на диагностику — дальше согласуем работы и стоимость.</p>
+
+      <div class="tiles" id="tiles"></div>
+
+      <div class="rows-head">
+        <span class="label">Ещё в сервисе</span>
+      </div>
+      <div class="rows" id="rows"></div>
+    </section>
+
+    <!-- О НАС -->
+    <section class="sec" id="about">
+      <div class="sec-grid">
+        <span class="label">О нас</span>
+        <div class="sec-body">
+          <h2 class="sec-title-sm">Команда, которая знает импортные авто</h2>
+          <p>CarServiceNN — автосервис на ул. Чачиной, 36 в Нижнем Новгороде. Обслуживаем японские, европейские, корейские и китайские автомобили: Lixiang, VOYAH, BYD, Zeekr, Chery, Geely, Haval, Changan, Exeed и другие.</p>
+          <p>В распоряжении мастеров три подъёмника, 3D-стенд развала-схождения, диагностика Autel, стенд для проточки тормозных дисков без снятия, ультразвуковая чистка форсунок и автоматическая станция заправки кондиционера. Подбираем и привозим новые и контрактные запчасти, работаем с юридическими лицами и принимаем безналичную оплату.</p>
+          <p class="marks">Audi · BMW · Volkswagen · Skoda · Kia · Hyundai · Toyota · Subaru · Mercedes-Benz · Lixiang · VOYAH · Zeekr · Chery · Geely · Haval · Changan</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАК РАБОТАЕМ -->
+    <section class="sec" id="process">
+      <div class="sec-grid">
+        <span class="label">Как работаем</span>
+        <div class="sec-body">
+          <ol class="steps">
+            <li><span class="num">[1]</span><div><b>Заявка</b><p>Звоните или оставляете заявку на сайте — согласуем удобное время и уточним, что беспокоит.</p></div></li>
+            <li><span class="num">[2]</span><div><b>Диагностика</b><p>Осматриваем автомобиль на подъёмнике и проверяем системы оборудованием Autel.</p></div></li>
+            <li><span class="num">[3]</span><div><b>Согласование</b><p>Объясняем, что нужно сделать, показываем необходимость работ и называем стоимость.</p></div></li>
+            <li><span class="num">[4]</span><div><b>Ремонт и выдача</b><p>Выполняем работы, проверяем результат и отдаём автомобиль с гарантией на работы.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section class="sec" id="reviews">
+      <div class="sec-grid">
+        <span class="label">Отзывы</span>
+        <div class="sec-body">
+          <div class="rating-row">
+            <b class="rating-value">5,0</b>
+            <span class="rating-meta">95 отзывов · 138 оценок на Яндекс.Картах</span>
+          </div>
+
+          <ul class="reviews">
+            <li>
+              <div class="review-head"><b>Дмитрий П.</b><span class="when">28 июля · Lixiang L7 Pro</span></div>
+              <p>Обратился по поводу сход-развала. До этого объехал два других сервиса — нигде не могли выставить и поймать руль. Здесь всё сделали чётко: руль ровный, показания в допусках.</p>
+            </li>
+            <li>
+              <div class="review-head"><b>Александр М.</b><span class="when">12 августа</span></div>
+              <p>Профессионалы своего дела. Не жалеют денег на оборудование, поэтому вылечат что угодно. Третью машину подряд вожу к ним.</p>
+            </li>
+            <li>
+              <div class="review-head"><b>Sergey Shotin</b><span class="when">9 июля</span></div>
+              <p>Пользуюсь сервисом более 3 лет. Обращался по самому широкому кругу вопросов — каждый раз работу выполняли на высшем уровне. Соотношение «цена–качество» отличное.</p>
+            </li>
+            <li>
+              <div class="review-head"><b>Дмитрий Б.</b><span class="when">21 июля</span></div>
+              <p>На ребят можно положиться: делают качественно и в обговоренные сроки. Не придумывают несуществующих проблем и предлагают делать только то, что реально требует внимания.</p>
+            </li>
+          </ul>
+
+          <a class="btn-ghost" href="https://yandex.ru/maps/org/carservicenn/1182878380/reviews" target="_blank" rel="noopener noreferrer">Все отзывы на Яндекс.Картах</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВОПРОСЫ -->
+    <section class="sec" id="faq">
+      <div class="sec-grid">
+        <span class="label">Вопросы</span>
+        <div class="sec-body">
+          <div class="faq">
+            <details open>
+              <summary>Какие марки автомобилей вы обслуживаете?</summary>
+              <p>Японские, европейские, корейские и китайские: Audi, BMW, Volkswagen, Skoda, Kia, Hyundai, Toyota, Subaru, Mercedes-Benz, Lixiang, VOYAH, Zeekr, Chery, Geely, Haval, Changan, Exeed и другие.</p>
+            </details>
+            <details>
+              <summary>Нужно ли записываться заранее?</summary>
+              <p>Да. Так мы планируем работы и подъёмники, поэтому вы не ждёте в очереди. Запись по телефону или через форму на сайте.</p>
+            </details>
+            <details>
+              <summary>Можно ли приехать со своей запчастью?</summary>
+              <p>Да, согласуйте это при записи. Мы также подбираем и привозим новые или контрактные детали сами.</p>
+            </details>
+            <details>
+              <summary>Как быстро делают развал-схождение?</summary>
+              <p>Обычно до часа: выставляем углы на 3D-стенде, проверяем результат на тестовой поездке и добиваемся ровного руля.</p>
+            </details>
+            <details>
+              <summary>Даёте ли гарантию на работы?</summary>
+              <p>Да. Перед выдачей автомобиля проверяем результат ремонта и даём гарантию на выполненные работы.</p>
+            </details>
+            <details>
+              <summary>Работаете ли с юридическими лицами и безналом?</summary>
+              <p>Да, работаем с юридическими лицами и принимаем безналичные платежи. Также можно оплатить наличными или картой.</p>
+            </details>
+            <details>
+              <summary>Можно ли узнать стоимость до начала ремонта?</summary>
+              <p>Предварительную стоимость назовём после диагностики. Дополнительные работы согласуем отдельно.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="sec" id="contacts">
+      <div class="sec-grid">
+        <span class="label">Контакты</span>
+        <div class="sec-body">
+          <div class="contacts-layout">
+            <div class="contacts-col">
+              <dl class="contacts">
+                <div><dt>Адрес</dt><dd>Н. Новгород, ул. им. О. Чачиной, 36</dd></div>
+                <div><dt>График</dt><dd>пн–пт 9:00–19:00<br>сб 9:00–16:00<br>вс — выходной</dd></div>
+                <div><dt>Телефоны</dt><dd><a href="tel:+78312833868">+7 (831) 283-38-68</a><br><a href="tel:+79535558686">+7 953 555-86-86</a></dd></div>
+                <div><dt>Мессенджер</dt><dd><a href="https://t.me/+79535558686" target="_blank" rel="noopener noreferrer">Telegram</a></dd></div>
+              </dl>
+              <div class="actions">
+                <div class="split">
+                  <button type="button" class="btn btn-dark open-form">Записаться</button>
+                  <a class="btn-arrow" href="https://yandex.ru/maps/?rtext=~56.300720%2C44.011224" target="_blank" rel="noopener noreferrer" aria-label="Построить маршрут">
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+                      <path d="M3 13V7.5A3.5 3.5 0 0 1 6.5 4H13M13 4l-3-3M13 4l-3 3"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-col">
+              <div class="map-frame">
+                <iframe
+                  src="https://yandex.ru/map-widget/v1/?ol=biz&amp;oid=1182878380&amp;z=17&amp;ll=44.0126%2C56.300720"
+                  title="CarServiceNN на карте: Н. Новгород, ул. им. О. Чачиной, 36"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen></iframe>
+              </div>
+              <a class="map-link" href="https://yandex.ru/maps/org/carservicenn/1182878380/" target="_blank" rel="noopener noreferrer">Открыть в Яндекс.Картах →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-row">
+        <span class="mono">© 2026 CarServiceNN</span>
+        <a class="mono" href="privacy.html">Политика конфиденциальности</a>
+        <a class="mono" href="https://yandex.ru/maps/org/carservicenn/1182878380/" target="_blank" rel="noopener noreferrer">Яндекс.Карты</a>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- МОДАЛКА УСЛУГИ -->
+<div class="modal" id="serviceModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-box">
+    <button type="button" class="modal-close" aria-label="Закрыть">×</button>
+    <div id="serviceContent"></div>
+  </div>
+</div>
+
+<!-- МОДАЛКА ЗАПИСИ -->
+<div class="modal" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formTitle" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-box">
+    <button type="button" class="modal-close" aria-label="Закрыть">×</button>
+    <h2 id="formTitle">Запись в автосервис</h2>
+    <p class="modal-lead">Оставьте контакты — специалист свяжется с вами и поможет выбрать удобное время.</p>
+
+    <form id="leadForm" novalidate>
+      <label class="field"><span>Имя</span><input name="name" required autocomplete="name" placeholder="Иван…"></label>
+      <label class="field"><span>Телефон</span><input name="phone" required type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
+      <label class="field"><span>Услуга</span><select name="service" id="serviceSelect"></select></label>
+      <label class="field"><span>Марка и модель</span><input name="car" placeholder="Например: Lixiang L7 Pro…"></label>
+      <label class="field"><span>Комментарий</span><textarea name="comment" rows="3" placeholder="Что беспокоит в автомобиле?…"></textarea></label>
+      <label class="check">
+        <input type="checkbox" name="agree" required>
+        <span>Согласен на обработку персональных данных по <a href="privacy.html">политике конфиденциальности</a></span>
+      </label>
+      <div class="form-error" id="formError" role="alert" aria-live="assertive"></div>
+      <button class="btn btn-dark" type="submit">Отправить заявку</button>
+      <div class="form-success" id="formSuccess" role="status" aria-live="polite">Спасибо! Заявка принята. Мы свяжемся с вами в рабочее время.</div>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
